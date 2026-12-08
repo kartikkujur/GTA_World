@@ -1,0 +1,6 @@
+title: Vice Atlas
+description: Free unofficial GTA 6 fan tools
+plugins:
+  - jekyll-github-metadata
+exclude:
+  - README.md

@@ -1,0 +1,7 @@
+---
+layout: null
+---
+{% assign pages_origin = site.github.url | default: site.url | replace_first: 'http://', 'https://' %}
+User-agent: *
+Allow: /
+Sitemap: {{ pages_origin }}/sitemap.xml

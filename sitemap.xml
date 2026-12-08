@@ -1,0 +1,16 @@
+---
+layout: null
+---
+{%- assign pages_origin = site.github.url | default: site.url | replace_first: 'http://', 'https://' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ pages_origin }}/about.html</loc></url>
+  <url><loc>{{ pages_origin }}/contact.html</loc></url>
+  <url><loc>{{ pages_origin }}/cookies.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-gang-name-generator.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-rp-name-generator.html</loc></url>
+  <url><loc>{{ pages_origin }}/guide.html</loc></url>
+  <url><loc>{{ pages_origin }}/</loc></url>
+  <url><loc>{{ pages_origin }}/privacy.html</loc></url>
+  <url><loc>{{ pages_origin }}/terms.html</loc></url>
+</urlset>
