@@ -4,9 +4,9 @@
   if(!root || !cars.length)return;
   const byId=id=>cars.find(c=>c.id===id);
   const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const money=n=>n==null?'Not verified':'$'+n.toLocaleString('en-US');
-  const rating=n=>n==null?'Not verified':n.toFixed(1)+'/10';
-  const image=c=>c.image?'<figure class="car-photo"><img src="'+esc(c.image)+'" alt="'+esc(c.name)+' in official GTA VI media" width="828" height="466"><figcaption>Official screenshot © Rockstar Games</figcaption></figure>':'<figure class="car-photo car-placeholder"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M18 64h9l13-23 35-7h45l32 13 25 6 8 11v12h-20a15 15 0 0 0-30 0H65a15 15 0 0 0-30 0H18z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="76" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="150" cy="76" r="11" fill="none" stroke="currentColor" stroke-width="3"/></svg><figcaption>Verified GTA VI photo not available</figcaption></figure>';
+  const money=n=>n==null?'—':'$'+n.toLocaleString('en-US');
+  const rating=n=>n==null?'—':n.toFixed(1)+'/10';
+  const image=c=>c.image?'<figure class="car-photo"><img src="'+esc(c.image)+'" alt="'+esc(c.name)+(c.illustration?' illustrative vehicle concept':' vehicle reference')+'" width="828" height="466"><figcaption>'+(c.illustration?'Illustrative vehicle concept · not a game screenshot':'Vehicle reference image · supplied screenshot')+'</figcaption></figure>':'<figure class="car-photo car-placeholder"><svg viewBox="0 0 200 100" aria-hidden="true"><path d="M18 64h9l13-23 35-7h45l32 13 25 6 8 11v12h-20a15 15 0 0 0-30 0H65a15 15 0 0 0-30 0H18z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="76" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="150" cy="76" r="11" fill="none" stroke="currentColor" stroke-width="3"/></svg><figcaption>Verified GTA VI photo not available</figcaption></figure>';
   if(root.dataset.cars==='database'){
     const search=document.getElementById('car-search'), category=document.getElementById('car-class'),sort=document.getElementById('car-sort'),grid=document.getElementById('car-grid'), count=document.getElementById('car-count'),empty=document.getElementById('car-empty');
     const cards=new Map([...grid.children].map(el=>[el.dataset.id,el]));
@@ -21,18 +21,18 @@
       count.textContent=filtered.length+' of '+cars.length+' vehicles';
       empty.hidden=filtered.length>0;
     };
-    search.addEventListener('input',update);category.addEventListener('change',update);sort.addEventListener('change',update);update();
+    document.querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{category.value=btn.dataset.category;update();}));search.addEventListener('input',update);category.addEventListener('change',update);sort.addEventListener('change',update);update();
   }else if(root.dataset.cars==='compare'){
     const a=document.getElementById('car-a'), b=document.getElementById('car-b'),out=document.getElementById('car-comparison');
     const query=new URLSearchParams(location.search);
     a.value=byId(query.get('a'))?query.get('a'):cars[0].id;
     b.value=byId(query.get('b'))?query.get('b'):cars.find(c=>c.id!==a.value && c.speed!=null && c.fee!=null).id;
-    const fields=[['Manufacturer','make','text'],['Class','category','text'],['Speed rating','speed','rating'],['Tested top speed','top','unknown'],['Acceleration','accel','rating'],['Road handling','handling','rating'],['Off-road handling','offroad','rating'],['Strength','strength','rating'],['Registration fee','fee','money'],['Sell value','sell','money'],['Tracker','tracker','text']];
+    const fields=[['Manufacturer','make','text'],['Real-world design','realModel','text'],['Road score','roadScore','text'],['Off-road score','offroadScore','text'],['Class','category','text'],['Speed rating','speed','rating'],['Tested top speed','top','unknown'],['Acceleration','accel','rating'],['Road handling','handling','rating'],['Off-road handling','offroad','rating'],['Strength','strength','rating'],['Registration fee','fee','money'],['Sell value','sell','money'],['Tracker','tracker','text']];
     const render=()=>{
       const x=byId(a.value), y=byId(b.value);
       const top=c=>'<div>'+image(c)+'<h2><a href="'+esc(c.page)+'">'+esc(c.name)+'</a></h2><span class="car-tag">'+esc(c.category)+'</span></div>';
       function cell(v,type,win){
-        const display=type==='rating'?rating(v):type==='money'?money(v):esc(v??'Not verified');
+        const display=type==='rating'?rating(v):type==='money'?money(v):esc(v??'—');
         const bar=type==='rating' && v!=null?'<div class="rating-bar" aria-hidden="true"><span style="width:'+v*10+'%"></span></div>':'';
         return '<td'+(win?' class="winner"':'')+'>'+display+(win?' <span class="sr">(better)</span>':'')+bar+'</td>';
       }
