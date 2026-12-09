@@ -4,36 +4,134 @@ layout: null
 {%- assign pages_origin = site.github.url | default: site.url | replace_first: 'http://', 'https://' -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ pages_origin }}/about.html</loc></url>
-  <url><loc>{{ pages_origin }}/contact.html</loc></url>
-  <url><loc>{{ pages_origin }}/cookies.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-gang-name-generator.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-rp-name-generator.html</loc></url>
-  <url><loc>{{ pages_origin }}/guide.html</loc></url>
-  <url><loc>{{ pages_origin }}/</loc></url>
-  <url><loc>{{ pages_origin }}/privacy.html</loc></url>
-  <url><loc>{{ pages_origin }}/terms.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-database.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-comparison.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-grotti-cheetah-95.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-vapid-stanier-55.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-buggy-67.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-ganado-retro-build.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-vapid-ganado-70.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-truffade-thrax.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-progen-emerus.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-pegassi-vitello.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-bravado-gauntlet-hellfire.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-invetero-coquette-d10.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-pfister-comet-s2.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-pegassi-tempesta.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-grotti-itali-rsx.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-pegassi-toros.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-grotti-carbonizzare.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-albany-v-str.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-piccia-furia.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-vapid-caracara-4x4.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-albany-cavalcade-xl.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-gt.html</loc></url>
-  <url><loc>{{ pages_origin }}/gta-6-car-albany-primo.html</loc></url>
+<url><loc>{{ pages_origin }}/</loc></url>
+<url><loc>{{ pages_origin }}/about.html</loc></url>
+<url><loc>{{ pages_origin }}/contact.html</loc></url>
+<url><loc>{{ pages_origin }}/cookies.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-buccaneer-65.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-cotton-candy-devanity.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-cuban-hermes.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-devanity-59.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-driveshaft-devanity.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-hermes-50.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-teniente-manana.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-albany-verdant-buccaneer.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-benefactor-schafter-v12.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bermacht-sentinel-85.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-banshee.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-bullion-gauntlet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-copperheads-gauntlet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-devil-s-rope-gauntlet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-driveshaft-banshee.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-driveshaft-gauntlet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-gauntlet-custom-69.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-gauntlet-hellfire.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-bravado-revenant-gauntlet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-classique-apocalypse-stallion.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-classique-emancipator-stallion.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-classique-rampant-stallion.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-classique-stallion-68.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-comparison.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-database.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-battler-picador.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-caliente-picador.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-endurance-mamba-gt.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-mamba-gt-64.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-martha-s-vamos.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-mountain-yosemite.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-picador-72.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-pink-gin-tulip.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-seafoam-picador.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-trippin-picador.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-tulip-72.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-twinstripe-vigero.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-vamos-74.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-declasse-vigero-zx-convertible.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-dundreary-beast-chino.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-dundreary-cherry-bomb-chino.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-dundreary-sal-s-chino.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-emperor-moses-sultan.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-emperor-sultan.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-granforma-tsunami-zorrusso.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-granforma-zorrusso.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-carbonizzare.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-cheetah-1010.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-cheetah-95.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-dolce-vita-rsx.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-itali-rsx.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-preziosa-cheetah.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-grotti-status-rsx.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-imponte-blazin-phoenix.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-imponte-bloodbath-phoenix.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-imponte-phoenix-77.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-imponte-soaring-phoenix.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-coquette-64.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-coquette-d10.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-coquette.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-enforcer-coquette.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-oubliette-coquette.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-raul-s-coquette-classic.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-spiderweb-coquette.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-invetero-vice-vinyl-coquette.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-dante-s-vitello.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-gold-rope-infernus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-gold-rush-tempesta.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-infernus-96.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-lipgloss-vitello.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-mojito-tempesta.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-raul-s-tempesta.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-splattered-vitello.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-tempesta.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-valiant-tempesta-police.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pegassi-vitello.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-bubblegum-growler.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-buttermilk-comet-retro.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-class-act-comet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-comet-88.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-comet-s2.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-gentrifier-comet.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-growler.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-hornet-growler.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-neon.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-pfister-vanessa-s-growler.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-piccia-big-cat-furia.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-piccia-dragon-gate-furia.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-piccia-furia.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-progen-black-widow-emerus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-progen-emerus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-progen-honeycomb-emerus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-progen-purple-drank-emerus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-progen-royal-ruby-emerus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-progen-seaspray-emerus.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-reynolds-kit-car.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-reynolds-revival-kit-car.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-schyster-born-free-deviant.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-schyster-deviant-72.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-sirius-axanthic-transgressor.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-sirius-transgressor-67.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-truffade-andrew-node-s-thrax.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-truffade-thrax.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-anarchist-dominator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-citrus-ganado.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-darkling-dominator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-65.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-asp.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-gt.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-firebug-dominator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-ganado-70.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-kinetic-dominator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-murica-dominator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-rocket-slamvan.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-smush-ganado.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-car-vapid-stanier-55.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-collectibles-tracker.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-gang-name-generator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-muscle-cars.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-rp-name-generator.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-sports-cars.html</loc></url>
+<url><loc>{{ pages_origin }}/gta-6-supercars.html</loc></url>
+<url><loc>{{ pages_origin }}/guide.html</loc></url>
+<url><loc>{{ pages_origin }}/privacy.html</loc></url>
+<url><loc>{{ pages_origin }}/terms.html</loc></url>
 </urlset>
