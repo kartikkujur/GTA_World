@@ -13,4 +13,27 @@ layout: null
   <url><loc>{{ pages_origin }}/</loc></url>
   <url><loc>{{ pages_origin }}/privacy.html</loc></url>
   <url><loc>{{ pages_origin }}/terms.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-database.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-comparison.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-grotti-cheetah-95.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-vapid-stanier-55.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-buggy-67.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-ganado-retro-build.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-vapid-ganado-70.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-truffade-thrax.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-progen-emerus.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-pegassi-vitello.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-bravado-gauntlet-hellfire.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-invetero-coquette-d10.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-pfister-comet-s2.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-pegassi-tempesta.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-grotti-itali-rsx.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-pegassi-toros.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-grotti-carbonizzare.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-albany-v-str.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-piccia-furia.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-vapid-caracara-4x4.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-albany-cavalcade-xl.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-vapid-dominator-gt.html</loc></url>
+  <url><loc>{{ pages_origin }}/gta-6-car-albany-primo.html</loc></url>
 </urlset>
