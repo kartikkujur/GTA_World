@@ -2,8 +2,169 @@
 layout: null
 ---
 {% assign pages_origin = site.github.url | default: site.url | replace_first: 'http://', 'https://' %}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GTA 6 Interactive Map &amp; Collectibles Tracker | Vice Atlas</title><meta name="description" content="Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{{ pages_origin }}/"><meta name="theme-color" content="#101b20"><meta property="og:type" content="website"><meta property="og:site_name" content="Vice Atlas"><meta property="og:title" content="GTA 6 Interactive Map &amp; Collectibles Tracker | Vice Atlas"><meta property="og:description" content="Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="GTA 6 Interactive Map &amp; Collectibles Tracker | Vice Atlas"><meta name="twitter:description" content="Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas."><script type="application/ld+json">{"url":"{{ pages_origin }}/","@context":"https://schema.org","@type":"WebApplication","name":"GTA 6 Interactive Map & Collectibles Tracker","description":"Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vice Atlas"}}</script><link rel="stylesheet" href="assets/leaflet/leaflet.css"><link rel="stylesheet" href="assets/style.css?v=6"><link rel="icon" href="assets/icon.svg"><script defer src="assets/leaflet/leaflet.js"></script><script defer src="assets/app.js"></script><meta property="og:url" content="{{ pages_origin }}/"><meta property="og:image" content="{{ pages_origin }}/assets/hero.webp"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GTA 6 Interactive Map &amp; Collectibles Tracker | Vice Atlas</title><meta name="description" content="Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{{ pages_origin }}/"><meta name="theme-color" content="#101b20"><meta property="og:type" content="website"><meta property="og:site_name" content="Vice Atlas"><meta property="og:title" content="GTA 6 Interactive Map &amp; Collectibles Tracker | Vice Atlas"><meta property="og:description" content="Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="GTA 6 Interactive Map &amp; Collectibles Tracker | Vice Atlas"><meta name="twitter:description" content="Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas."><script type="application/ld+json">{"url":"{{ pages_origin }}/","@context":"https://schema.org","@type":"WebApplication","name":"GTA 6 Interactive Map & Collectibles Tracker","description":"Explore the unofficial GTA 6 demo map, search sample locations, track collectibles and discover free RP character and gang name generators on Vice Atlas.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Vice Atlas"}}</script><link rel="stylesheet" href="assets/leaflet/leaflet.css"><link rel="stylesheet" href="assets/style.css?v=6"><link rel="icon" href="assets/icon.svg"><script defer src="assets/leaflet/leaflet.js"></script><script defer src="assets/app.js"></script><meta property="og:url" content="{{ pages_origin }}/"><meta property="og:image" content="{{ pages_origin }}/assets/hero.webp"><style>
+/* Homepage vehicle workspace, scoped to the new section. */
+.home-vehicles{margin:26px 0 34px;scroll-margin-top:18px}
+.home-vehicles [hidden]{display:none!important}
+.hv-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:14px}
+.hv-heading h2{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.6px}
+.hv-heading p,.hv-panel-head p{font-size:13px;color:var(--muted);margin:6px 0 0}
+.hv-heading em{font-style:normal;color:var(--accent)}
+.hv-map-jump{font-size:13px;font-weight:750;white-space:nowrap;border:1px solid var(--border);border-radius:9px;padding:10px 13px}
+.hv-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;align-items:start}
+.hv-panel{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:clamp(12px,1.5vw,22px)}
+.hv-panel-head{display:flex;gap:12px;align-items:start;justify-content:space-between;margin-bottom:16px}
+.hv-panel-head h3{font-size:clamp(19px,2vw,27px);letter-spacing:-.4px}
+.hv-link{font-size:12px;white-space:nowrap;font-weight:750;padding-top:5px}
+.hv-controls,.hv-selects{display:grid;grid-template-columns:1.5fr .85fr .9fr;gap:8px}
+.hv-selects{grid-template-columns:1fr 1fr}
+.hv-controls label,.hv-selects label{display:grid;gap:5px;font-size:12px;color:var(--muted);min-width:0;font-weight:650}
+.hv-controls input,.hv-controls select,.hv-selects select{min-width:0;width:100%;height:44px;border:1px solid var(--border);background:#101b20;color:var(--text);border-radius:8px;padding:9px;font:inherit;font-size:13px}
+.hv-count{font-size:12px;margin:12px 0;color:var(--muted)}
+.hv-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hv-card{min-width:0;border:1px solid var(--border);background:#132128;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.hv-card>a:first-child{display:block}
+.hv-photo{aspect-ratio:16/9;background:#101b20;display:flex;align-items:center;justify-content:center;margin:0;overflow:hidden}
+.hv-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hv-photo span{font-size:11px;color:var(--muted);text-align:center;padding:10px}
+.hv-card-content{display:flex;flex-direction:column;gap:8px;padding:11px;flex:1}
+.hv-tag{font-size:10px;text-transform:uppercase;font-weight:750;color:var(--mint);letter-spacing:.7px}
+.hv-card h4{font-size:15px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.hv-card h4 a,.hv-compare-cards h4 a{color:var(--text)}
+.hv-model{color:var(--muted);font-size:11px;margin:0;line-height:1.4}
+.hv-mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:auto 0 0}
+.hv-mini-stats div{border:1px solid var(--border);border-radius:7px;padding:6px;min-width:0}
+.hv-mini-stats dt{font-size:10px;color:var(--muted)}
+.hv-mini-stats dd{margin:2px 0 0;font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.hv-card-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:750}
+.hv-card-actions button{padding:6px 8px;font-size:11px;color:var(--mint);background:#253b3c}
+.hv-more{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:12px}
+.hv-more button,.hv-swap{font-size:12px;font-weight:750}
+.hv-swap{margin:10px 0;width:100%;background:#24363e}
+.hv-compare-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hv-compare-cards>div{min-width:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#132128}
+.hv-compare-cards h4{font-size:14px;line-height:1.3;margin:8px 10px;overflow-wrap:anywhere}
+.hv-compare-cards .hv-tag{display:block;margin:0 10px 8px}
+.hv-table-wrap{min-width:0}
+.hv-stats{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.hv-stats th,.hv-stats td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;overflow-wrap:anywhere}
+.hv-stats th{font-size:11px;color:var(--muted);width:38%}
+.hv-stats td{font-weight:700}
+.hv-stats .hv-better{color:var(--mint);background:#9de5ce12}
+.hv-verdict,.hv-notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0}
+.hv-primary{display:block;text-align:center;background:var(--mint);color:#15282a;font-weight:800;padding:11px;border-radius:8px;font-size:13px}
+.hv-notice{margin:12px 4px 0}
+@media(max-width:1150px){.hv-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:830px){.hv-layout{grid-template-columns:1fr}.hv-panel{padding:13px}.hv-card-grid{gap:8px}.hv-controls{grid-template-columns:1fr 1fr}.hv-controls label:first-child{grid-column:1/-1}.hv-heading{align-items:start}.hv-map-jump{font-size:11px;padding:8px}.hv-panel-head{flex-wrap:wrap;gap:4px}.hv-comparison{scroll-margin-top:12px}}
+@media(max-width:355px){.hv-card-grid{grid-template-columns:1fr}.hv-heading{flex-wrap:wrap}.hv-selects{grid-template-columns:1fr}}
+</style><script defer src="assets/cars-data.js"></script></head>
 <body><header><a class="brand" href="index.html"><span class="logo">VA</span><span>VICE<span class="pink">ATLAS</span><small>UNOFFICIAL PLAYER TOOLS</small></span></a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Map</a><a href="gta-6-rp-name-generator.html">RP Name Generator</a><a href="gta-6-gang-name-generator.html">Gang Name Generator</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="gta-6-collectibles-tracker.html">Tracker</a><a href="gta-6-car-database.html">Cars</a><a href="gta-6-car-comparison.html">Compare Cars</a></nav><span class="status">● DEMO MODE</span></header>
-<main><section class="hero"><div class="hero-visual" aria-hidden="true"><img class="hero-map-art" src="assets/map.webp" alt="" width="1503" height="2048"><img class="hero-game-art" src="assets/hero.webp" alt="" width="2048" height="1283"></div><div class="hero-content"><p class="eyebrow">UNOFFICIAL PLAYER COMPANION</p><h1>GTA 6 Interactive Map.<br><em>Discover everything.</em></h1><p>GTA 6 map tracker · Search, pin, collect and track your journey.</p><a class="hero-btn" href="#tracker">Explore interactive map →</a><a class="hero-link" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Official GTA VI website ↗</a><small>Unofficial fan utility · Demo locations</small></div></section><section aria-label="Free GTA 6 tools"><div class="tool-strip"><a class="tool-tile" href="gta-6-car-database.html"><span class="tool-icon" aria-hidden="true">CAR</span><span><strong>GTA 6 Car Database</strong><small>Browse vehicles, photos, speed ratings and registration fees.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-car-comparison.html"><span class="tool-icon" aria-hidden="true">VS</span><span><strong>GTA 6 Car Comparison</strong><small>Compare two cars side by side.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-collectibles-tracker.html"><span class="tool-icon" aria-hidden="true">✓</span><span><strong>GTA 6 Collectibles Tracker</strong><small>Track sample items and save your progress.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-rp-name-generator.html"><span class="tool-icon" aria-hidden="true">RP</span><span><strong>GTA 6 RP Name Generator</strong><small>Create unique character names for roleplay.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-gang-name-generator.html"><span class="tool-icon" aria-hidden="true">GN</span><span><strong>GTA 6 Gang Name Generator</strong><small>Generate fictional crew names and tags.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a></div></section><section class="intro"><div><p class="eyebrow">EXPLORE / DISCOVER / COMPLETE</p><h2>GTA 6 <em>Interactive Map</em></h2><p>Unofficial GTA 6 interactive map & collectibles tracker.</p></div><p class="map-notice" title="Map origin and accuracy are not independently verified. All markers are sample data.">Unofficial map · Demo locations</p></section>
+<main><section class="hero"><div class="hero-visual" aria-hidden="true"><img class="hero-map-art" src="assets/map.webp" alt="" width="1503" height="2048"><img class="hero-game-art" src="assets/hero.webp" alt="" width="2048" height="1283"></div><div class="hero-content"><p class="eyebrow">UNOFFICIAL PLAYER COMPANION</p><h1>GTA 6 Interactive Map.<br><em>Discover everything.</em></h1><p>GTA 6 map tracker · Search, pin, collect and track your journey.</p><a class="hero-btn" href="#tracker">Explore interactive map →</a><a class="hero-link" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer">Official GTA VI website ↗</a><small>Unofficial fan utility · Demo locations</small></div></section><section aria-label="Free GTA 6 tools"><div class="tool-strip"><a class="tool-tile" href="gta-6-car-database.html"><span class="tool-icon" aria-hidden="true">CAR</span><span><strong>GTA 6 Car Database</strong><small>Browse vehicles, photos, speed ratings and registration fees.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-car-comparison.html"><span class="tool-icon" aria-hidden="true">VS</span><span><strong>GTA 6 Car Comparison</strong><small>Compare two cars side by side.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-collectibles-tracker.html"><span class="tool-icon" aria-hidden="true">✓</span><span><strong>GTA 6 Collectibles Tracker</strong><small>Track sample items and save your progress.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-rp-name-generator.html"><span class="tool-icon" aria-hidden="true">RP</span><span><strong>GTA 6 RP Name Generator</strong><small>Create unique character names for roleplay.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a><a class="tool-tile" href="gta-6-gang-name-generator.html"><span class="tool-icon" aria-hidden="true">GN</span><span><strong>GTA 6 Gang Name Generator</strong><small>Generate fictional crew names and tags.</small></span><span class="tool-arrow" aria-hidden="true">→</span></a></div></section><section class="home-vehicles" id="vehicle-tools" aria-labelledby="hv-title">
+  <div class="hv-heading">
+    <div><h2 id="hv-title">GTA 6 <em>Vehicle Tools</em></h2><p>Browse cars and compare reported vehicle stats side by side.</p></div>
+    <a class="hv-map-jump" href="#tracker">Explore the map &rarr;</a>
+  </div>
+  <div class="hv-layout">
+    <section class="hv-panel" aria-labelledby="hv-db-title">
+      <div class="hv-panel-head"><div><h3 id="hv-db-title">Car Database</h3><p>Search by vehicle name, class or real-world design reference.</p></div><a class="hv-link" href="gta-6-car-database.html">Full database &rarr;</a></div>
+      <div class="hv-controls">
+        <label>Search vehicles<input id="hv-search" type="search" placeholder="e.g. Bugatti, Thrax, Porsche"></label>
+        <label>Class<select id="hv-class"><option value="">All classes</option></select></label>
+        <label>Sort by<select id="hv-sort"><option value="speed">Speed rating</option><option value="fee">Registration fee</option><option value="name">Name A–Z</option></select></label>
+      </div>
+      <p id="hv-count" role="status" class="hv-count">125 catalog vehicles</p>
+      <div id="hv-grid" class="hv-card-grid"></div>
+      <p id="hv-empty" hidden>No vehicles match your search.</p>
+      <div class="hv-more"><button type="button" id="hv-more">Show more cars</button><a href="gta-6-car-database.html">View complete catalog &rarr;</a></div>
+    </section>
+    <section class="hv-panel hv-comparison" id="home-car-comparison" aria-labelledby="hv-cmp-title">
+      <div class="hv-panel-head"><div><h3 id="hv-cmp-title">Car Comparison</h3><p>Choose any two vehicles to compare.</p></div><a class="hv-link" href="gta-6-car-comparison.html">Full tool &rarr;</a></div>
+      <div class="hv-selects">
+        <label>Vehicle 1<select id="hv-a"></select></label>
+        <label>Vehicle 2<select id="hv-b"></select></label>
+      </div>
+      <button id="hv-swap" class="hv-swap" type="button">⇄ Swap cars</button>
+      <div class="hv-compare-cards" id="hv-pair"></div>
+      <div class="hv-table-wrap"><table class="hv-stats"><thead><tr><th scope="col">Reported stat</th><th scope="col">Vehicle 1</th><th scope="col">Vehicle 2</th></tr></thead><tbody id="hv-rows"></tbody></table></div>
+      <p id="hv-verdict" aria-live="polite" class="hv-verdict"></p>
+      <a id="hv-full-compare" class="hv-primary" href="gta-6-car-comparison.html">View full comparison &rarr;</a>
+    </section>
+  </div>
+  <p class="hv-notice">Unofficial catalog data. Speed ratings are not measured top speeds; registration fees are not purchase prices. Missing values are unverified. Vehicle reference images and possible real-world inspirations are not official confirmations.</p>
+  <noscript><p>JavaScript is required for the home tools. <a href="gta-6-car-database.html">Browse the car database</a> or <a href="gta-6-car-comparison.html">open the car comparison tool</a>.</p></noscript>
+</section>
+<section class="intro"><div><p class="eyebrow">EXPLORE / DISCOVER / COMPLETE</p><h2>GTA 6 <em>Interactive Map</em></h2><p>Unofficial GTA 6 interactive map & collectibles tracker.</p></div><p class="map-notice" title="Map origin and accuracy are not independently verified. All markers are sample data.">Unofficial map · Demo locations</p></section>
 <section class="workspace" id="tracker"><aside class="panel"><div class="section-title"><h2>Location index</h2><button id="all" class="subtle">Hide all</button></div><label class="sr" for="search">Search locations</label><input id="search" type="search" placeholder="Search locations or areas…"><div class="progress"><div class="section-title"><span>YOUR PROGRESS</span><strong id="progressText">0 / 36</strong></div><div class="track"><div id="bar"></div></div><span id="percent">0% complete</span></div><div class="tabs"><button id="modeAll" aria-pressed="true">All locations</button><button id="modeCollect" aria-pressed="false">Collectibles</button></div><h3>Categories</h3><div id="filters"></div><label class="check"><input type="checkbox" id="hideDone"> Hide completed</label><div class="section-title"><h3>Locations</h3><span id="count"></span></div><div id="locations" aria-live="polite"></div><button id="personal">＋ Personal marker</button><button id="reset" class="subtle danger">Reset saved progress</button></aside><div class="map-panel"><div class="map-head"><span><b>MAP EXPLORER</b><small> UNOFFICIAL MAP</small></span><div class="map-actions"><button id="sidebar">☰ Filters</button><button id="fit">⌖ Fit map</button><button id="full">⛶ Expand</button></div></div><div id="map" aria-label="Interactive fictional location map"></div><div class="map-foot"><span>● Sample locations only</span><span>Scroll or pinch to zoom · Drag to explore</span></div></div></section>
-<section class="below"><h2>Plan your exploration</h2><p>Choose a category, select a marker and mark a location complete. Your checklist is saved in this browser without an account. This demonstration is independent of Rockstar Games and does not claim to represent the actual game world.</p><a href="guide.html">Read the tracker guide →</a><h3>GTA 6 car tools</h3><p>Browse the <a href="gta-6-car-database.html">GTA 6 car database</a>, use the <a href="gta-6-car-comparison.html">car comparison tool</a>, or read the guides for <a href="gta-6-supercars.html">super cars</a>, <a href="gta-6-sports-cars.html">sports cars</a> and <a href="gta-6-muscle-cars.html">muscle cars</a>.</p></section></main><footer><b>VICE ATLAS</b><span>Independent fan utility. Not affiliated with Rockstar Games or Take-Two.</span><nav aria-label="Footer navigation"><a href="index.html">Map</a><a href="gta-6-rp-name-generator.html">RP Names</a><a href="gta-6-gang-name-generator.html">Gang Names</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><a href="cookies.html">Cookies</a><a href="gta-6-collectibles-tracker.html">Tracker</a><a href="gta-6-car-database.html">Cars</a><a href="gta-6-car-comparison.html">Compare Cars</a><a href="about.html">About</a><a href="guide.html">Guide</a></nav></footer></body></html>
+<section class="below"><h2>Plan your exploration</h2><p>Choose a category, select a marker and mark a location complete. Your checklist is saved in this browser without an account. This demonstration is independent of Rockstar Games and does not claim to represent the actual game world.</p><a href="guide.html">Read the tracker guide →</a><h3>GTA 6 car tools</h3><p>Browse the <a href="gta-6-car-database.html">GTA 6 car database</a>, use the <a href="gta-6-car-comparison.html">car comparison tool</a>, or read the guides for <a href="gta-6-supercars.html">super cars</a>, <a href="gta-6-sports-cars.html">sports cars</a> and <a href="gta-6-muscle-cars.html">muscle cars</a>.</p></section></main><footer><b>VICE ATLAS</b><span>Independent fan utility. Not affiliated with Rockstar Games or Take-Two.</span><nav aria-label="Footer navigation"><a href="index.html">Map</a><a href="gta-6-rp-name-generator.html">RP Names</a><a href="gta-6-gang-name-generator.html">Gang Names</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a><a href="cookies.html">Cookies</a><a href="gta-6-collectibles-tracker.html">Tracker</a><a href="gta-6-car-database.html">Cars</a><a href="gta-6-car-comparison.html">Compare Cars</a><a href="about.html">About</a><a href="guide.html">Guide</a></nav></footer><script>
+document.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+  const cars = window.VICE_CARS || [];
+  const el = id => document.getElementById('hv-' + id);
+  if (!cars.length) { el('count').textContent = 'Open the full database to browse vehicles.'; return; }
+  const byId = new Map(cars.map(c => [c.id, c]));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const rating = v => v == null ? '—' : Number(v).toFixed(1) + '/10';
+  const money = v => v == null ? '—' : '$' + Number(v).toLocaleString('en-US');
+  const photo = c => '<figure class="hv-photo">' + (c.image ? '<img loading="lazy" decoding="async" src="' + esc(c.image) + '" alt="' + esc(c.name) + ' vehicle reference" width="832" height="468">' : '<span>Vehicle image not verified</span>') + '</figure>';
+  const option = (v, label) => new Option(label, v);
+  [...new Set(cars.map(c => c.category))].sort().forEach(cat => el('class').append(option(cat, cat)));
+  [...cars].sort((a,b) => a.name.localeCompare(b.name)).forEach(c => {
+    el('a').append(option(c.id,c.name)); el('b').append(option(c.id,c.name));
+  });
+  el('a').value = cars.find(c => c.id === 'truffade-thrax')?.id || cars[0].id;
+  el('b').value = cars.find(c => c.id === 'pegassi-vitello')?.id || cars[1].id;
+  let limit = 6;
+  const fields = [
+    ['Possible design reference','realModel','text'],
+    ['Class','category','text'],
+    ['Speed rating','speed','rating'],
+    ['Acceleration','accel','rating'],
+    ['Road handling','handling','rating'],
+    ['Road score','roadScore','score'],
+    ['Off-road score','offroadScore','score'],
+    ['Registration fee','fee','money']
+  ];
+  function renderComparison() {
+    const a=byId.get(el('a').value), b=byId.get(el('b').value);
+    if(!a || !b) return;
+    el('pair').innerHTML=[a,b].map(c => '<div><a href="' + esc(c.page) + '">' + photo(c) + '</a><h4><a href="' + esc(c.page) + '">' + esc(c.name) + '</a></h4><span class="hv-tag">' + esc(c.category) + '</span></div>').join('');
+    el('rows').innerHTML=fields.map(([label,k,type]) => {
+      const av=a[k],bv=b[k], both=av!=null&&bv!=null&&typeof av==='number'&&typeof bv==='number'&&av!==bv;
+      const format=v=>type==='rating'?rating(v):type==='money'?money(v):esc(v??'—');
+      const betterA=both&&(k==='fee'?av<bv:av>bv), betterB=both&&!betterA;
+      return '<tr><th scope="row">'+esc(label)+'</th><td'+(betterA?' class="hv-better"':'')+'>'+format(av)+'</td><td'+(betterB?' class="hv-better"':'')+'>'+format(bv)+'</td></tr>';
+    }).join('');
+    el('verdict').textContent=a.id===b.id?'Choose a different second vehicle for a useful comparison.':'Highlighted values favor higher reported ratings or lower registration fees. A dash means the value is unavailable.';
+    el('full-compare').href='gta-6-car-comparison.html?a='+encodeURIComponent(a.id)+'&b='+encodeURIComponent(b.id);
+  }
+  function renderCatalog() {
+    const q=el('search').value.trim().toLowerCase(), cat=el('class').value, sort=el('sort').value;
+    const results=cars.filter(c=>(!cat||c.category===cat)&&[c.name,c.make,c.category,c.realModel||''].join(' ').toLowerCase().includes(q));
+    if(sort==='speed')results.sort((a,b)=>(b.speed??-1)-(a.speed??-1));
+    if(sort==='fee')results.sort((a,b)=>(a.fee??Infinity)-(b.fee??Infinity));
+    if(sort==='name')results.sort((a,b)=>a.name.localeCompare(b.name));
+    const visible=results.slice(0,limit);
+    el('count').textContent='Showing '+visible.length+' of '+results.length+' matching vehicles · '+cars.length+' in catalog';
+    el('empty').hidden=results.length>0;
+    el('more').hidden=visible.length>=results.length;
+    el('grid').innerHTML=visible.map(c=>'<article class="hv-card"><a href="'+esc(c.page)+'">'+photo(c)+'</a><div class="hv-card-content"><span class="hv-tag">'+esc(c.category)+'</span><h4><a href="'+esc(c.page)+'">'+esc(c.name)+'</a></h4><p class="hv-model">'+esc(c.realModel?'Possible inspiration: '+c.realModel:'Design reference unverified')+'</p><dl class="hv-mini-stats"><div><dt>Speed rating</dt><dd>'+rating(c.speed)+'</dd></div><div><dt>Reg. fee</dt><dd>'+money(c.fee)+'</dd></div></dl><div class="hv-card-actions"><a href="'+esc(c.page)+'">Details →</a><button type="button" data-hv-compare="'+esc(c.id)+'">Compare</button></div></div></article>').join('');
+  }
+  function resetCatalog(){limit=6;renderCatalog();}
+  el('search').addEventListener('input',resetCatalog);
+  el('class').addEventListener('change',resetCatalog);
+  el('sort').addEventListener('change',resetCatalog);
+  el('more').addEventListener('click',()=>{limit+=6;renderCatalog();});
+  el('a').addEventListener('change',renderComparison);
+  el('b').addEventListener('change',renderComparison);
+  el('swap').addEventListener('click',()=>{const a=el('a').value;el('a').value=el('b').value;el('b').value=a;renderComparison();});
+  el('grid').addEventListener('click',event=>{
+    const button=event.target.closest('[data-hv-compare]'); if(!button)return;
+    const id=button.dataset.hvCompare;if(!byId.has(id))return;
+    if(el('b').value===id)el('b').value=el('a').value!==id?el('a').value:cars.find(c=>c.id!==id).id;
+    el('a').value=id;renderComparison();
+    if(window.matchMedia('(max-width:830px)').matches)document.getElementById('home-car-comparison').scrollIntoView({behavior:'smooth',block:'start'});
+    el('b').focus({preventScroll:true});
+  });
+  renderCatalog();renderComparison();
+});
+</script></body></html>
