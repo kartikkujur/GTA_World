@@ -12,7 +12,7 @@
     const cards=new Map([...grid.children].map(el=>[el.dataset.id,el]));
     const update=()=>{
       const q=search.value.trim().toLowerCase();
-      const filtered=cars.filter(c=>(!category.value||c.category===category.value)&&[c.name,c.make,c.category].join(' ').toLowerCase().includes(q));
+      const filtered=cars.filter(c=>(!category.value||c.category===category.value)&&[c.name,c.make,c.category,c.realModel||''].join(' ').toLowerCase().includes(q));
       if(sort.value==='speed')filtered.sort((a,b)=>(b.speed??-1)-(a.speed??-1));
       if(sort.value==='fee')filtered.sort((a,b)=>(a.fee??Infinity)-(b.fee??Infinity));
       if(sort.value==='name')filtered.sort((a,b)=>a.name.localeCompare(b.name));
