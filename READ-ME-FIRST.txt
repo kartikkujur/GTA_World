@@ -1,0 +1,30 @@
+VICE ATLAS - GOOGLE ANALYTICS 4 UPDATE
+Measurement ID: G-SQGET6CKK1
+
+IMPORTANT: This is a patch for the current GitHub GTA_World repository, not a full new website.
+Do not delete existing files. Do not upload the ZIP or the three named folders themselves.
+Leave the README, search-console verification file, existing assets and sitemap as they are.
+
+UPLOAD 1 (in the assets folder):
+  Open https://github.com/kartikkujur/GTA_World/tree/main/assets
+  Add file > Upload files. Open 01-Assets on your computer.
+  Upload analytics.js into the existing assets folder and commit.
+
+UPLOAD 2 (repository root):
+  Open https://github.com/kartikkujur/GTA_World
+  Add file > Upload files.
+  Open 02-HTML-Pages, select all 76 HTML files inside it (not the folder).
+  Upload to the root and commit; these replace the corresponding current HTML pages.
+
+UPLOAD 3 (repository root):
+  Repeat with all 76 HTML files inside 03-HTML-Pages and commit.
+
+TEST:
+  Wait for GitHub Pages deployment, then open your website in a fresh private window.
+  Select Allow analytics in the optional analytics notice.
+  Visit another page. Open your GA4 property > Reports > Realtime.
+  Google Analytics may take time before data appears.
+  Users who decline analytics will not be included in Analytics tracking.
+  Cookie and storage policy > Change analytics preference can change consent.
+  The Google Search Console verification file, sitemap, and existing URLs remain unchanged.
+  GA4's acceptance or data collection cannot be confirmed until installation is live.
