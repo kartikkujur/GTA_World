@@ -1,0 +1,51 @@
+/* Styles isolated to vehicle database controls and the rating guide. */
+#vehicle-filters,#rating-leaderboard{scroll-margin-top:16px}
+.car-page[data-cars="database"] .car-controls{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.car-page[data-cars="database"] .car-controls button{min-height:44px;justify-self:end;font-weight:700}
+.car-page[data-cars="database"] .car-controls .db-check{display:flex;align-items:center;gap:8px;align-self:center}
+.db-check input{width:18px;height:18px;accent-color:var(--mint);margin:0;flex-shrink:0}
+.db-filter-help{font-size:12px;margin:8px 0 14px}
+.category-tabs button[aria-pressed=true]{background:var(--mint);color:#142a2b;border-color:var(--mint)}
+.db-result-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.db-result-head p{font-size:13px;margin:8px 0 12px}
+.db-shortlist[hidden],#db-selection-help[hidden]{display:none}
+.db-shortlist{position:sticky;top:8px;z-index:8;background:#152b30;border:1px solid var(--mint);border-radius:11px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 15px;margin-bottom:14px;box-shadow:0 6px 20px #0004}
+.db-shortlist-items{flex:1;min-width:0;display:grid;gap:6px}
+.db-shortlist-items>strong{font-size:14px}
+#db-shortlist-count{color:var(--muted);font-size:12px}
+#db-shortlist-cars{display:flex;gap:6px;flex-wrap:wrap}
+.db-chip{font-size:12px;color:var(--mint);max-width:100%;overflow-wrap:anywhere;text-align:left;padding:6px 10px;min-height:36px}
+.db-shortlist-actions{display:flex;flex-wrap:wrap;gap:8px}
+.db-shortlist-actions button{min-height:40px;font-size:13px;font-weight:700}
+.db-shortlist-actions .db-compare-action:not(:disabled){background:var(--mint);color:#142a2b;border-color:var(--mint)}
+.db-pick{width:100%;font-weight:650;font-size:13px;text-align:center;border:1px solid var(--border);min-height:38px}
+.db-pick[aria-pressed=true]{border-color:var(--mint);background:#9de5ce20;color:var(--mint)}
+.db-pick:disabled,.db-compare-action:disabled{opacity:.55;cursor:not-allowed}
+.car-page[data-cars="database"] :is(button,input,select):focus-visible,.speed-guide a:focus-visible,.speed-table-scroll:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.speed-guide .car-hero{padding:clamp(20px,4vw,40px)}
+.speed-disclaimer{padding:15px 18px;background:#242b29;border:1px solid #537363;border-radius:10px;color:#cbdad4;font-size:14px}
+.speed-section{margin-top:24px}
+.speed-leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.speed-leader{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0}
+.speed-leader .car-photo img{aspect-ratio:16/9;object-fit:contain;background:#13242b}
+.speed-leader-content{padding:14px;display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+.speed-leader-content h3{font-size:18px;overflow-wrap:anywhere}
+.speed-leader-content h3 a{color:var(--text)}
+.speed-leader-metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.speed-leader-metrics strong{font-size:32px;line-height:1;color:var(--mint)}
+.speed-leader-metrics small{font-size:14px;color:var(--muted)}
+.speed-leader-metrics span{font-size:12px;color:var(--muted)}
+.speed-leader-content>a:last-child{margin-top:auto;font-size:13px;font-weight:650}
+.speed-table-scroll{overflow-x:auto;max-width:100%;margin:12px 0}
+.speed-table{width:100%;border-collapse:collapse;min-width:560px;font-size:14px;text-align:left}
+.speed-table th,.speed-table td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.speed-table thead th{font-size:12px;color:var(--muted);background:#14232a}
+.speed-table tbody th{font-weight:650}
+.speed-table small{display:block;font-size:11px;color:var(--muted);margin:4px 0 0}
+.speed-table td strong{color:var(--mint);white-space:nowrap}
+.speed-track{width:95px;max-width:100%;height:5px;background:#33474c;border-radius:5px;margin-top:6px}
+.speed-track span{display:block;height:100%;background:var(--mint);border-radius:5px}
+.speed-guide .car-note h3{margin-top:14px}
+.speed-guide .car-note .car-btn{margin:10px 0}
+@media(max-width:800px){.car-page[data-cars="database"] .car-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.speed-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.car-page[data-cars="database"] .car-controls{grid-template-columns:1fr}.car-page[data-cars="database"] .car-controls :is(select,input[type=search]){font-size:16px}.car-page[data-cars="database"] .car-controls button{justify-self:stretch}.speed-leaders{grid-template-columns:1fr}.db-shortlist{top:4px;gap:8px;padding:10px}.db-shortlist-actions{width:100%}.db-shortlist-actions button{flex:1}.db-chip{font-size:11px}.speed-table th,.speed-table td{padding:10px 8px}.speed-table{font-size:13px}.speed-disclaimer{padding:12px}.speed-guide .car-btn{text-align:center}}
